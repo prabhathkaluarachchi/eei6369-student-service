@@ -41,6 +41,7 @@ jobs:
             -Dsonar.projectKey=prabhathkaluarachchi_eei6369-student-service
             -Dsonar.java.binaries=target/classes
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+            -Dsonar.exclusions=.github/**
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4

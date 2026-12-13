@@ -40,6 +40,24 @@ public class StudentController {
         return repository.save(student);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+        return repository.findById(id)
+                .map(existingStudent -> {
+                    if (payload.containsKey("registrationNo")) {
+                        existingStudent.setRegistrationNo(payload.get("registrationNo"));
+                    }
+                    if (payload.containsKey("fullName")) {
+                        existingStudent.setFullName(payload.get("fullName"));
+                    }
+                    if (payload.containsKey("degreeProgram")) {
+                        existingStudent.setDegreeProgram(payload.get("degreeProgram"));
+                    }
+                    return ResponseEntity.ok(repository.save(existingStudent));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
         if (!repository.existsById(id)) {
